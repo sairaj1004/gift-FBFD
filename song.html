@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Song for Thali 💙</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    background:linear-gradient(135deg,#1e3c72,#2a5298);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:'Poppins',sans-serif;
+    overflow:hidden;
+}
+
+/* 🧸 Teddy floating effect */
+.teddy{
+    position:absolute;
+    animation:float 10s linear infinite;
+    opacity:0.45;
+    filter:drop-shadow(0 0 6px rgba(180,220,255,0.8));
+    pointer-events:none;
+}
+
+.small{font-size:18px;animation-duration:7s;}
+.medium{font-size:26px;animation-duration:10s;}
+.big{font-size:36px;animation-duration:14s;opacity:0.3;}
+
+.t1{left:4%;bottom:-40px;}
+.t2{left:10%;bottom:-90px;}
+.t3{left:18%;bottom:-70px;}
+.t4{left:26%;bottom:-110px;}
+.t5{left:34%;bottom:-60px;}
+.t6{left:42%;bottom:-120px;}
+.t7{left:50%;bottom:-80px;}
+.t8{left:58%;bottom:-100px;}
+.t9{left:66%;bottom:-60px;}
+.t10{left:74%;bottom:-130px;}
+.t11{left:82%;bottom:-90px;}
+.t12{left:90%;bottom:-110px;}
+
+@keyframes float{
+    0%{transform:translateY(0);opacity:0;}
+    15%{opacity:0.6;}
+    100%{transform:translateY(-120vh);opacity:0;}
+}
+
+/* 🤍 White card */
+.card{
+    background:rgba(255,255,255,0.96);
+    width:360px;
+    padding:30px 25px;
+    border-radius:22px;
+    box-shadow:0 20px 45px rgba(0,0,0,.25);
+    text-align:center;
+    z-index:10;
+}
+
+h1{
+    font-family:'Playfair Display',serif;
+    color:#2a5298;
+    margin-bottom:6px;
+}
+
+.subtitle{
+    font-size:14px;
+    color:#666;
+    margin-bottom:20px;
+}
+
+/* 🎵 Spotify barcode image */
+.barcode-img{
+    width:100%;
+    max-width:280px;
+    margin:0 auto 20px;
+}
+
+.barcode-img img{
+    width:100%;
+    display:block;
+}
+
+/* 🎧 Audio */
+audio{
+    width:100%;
+    outline:none;
+    margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🧸 12 Teddy Bears -->
+<div class="teddy small t1">🧸</div>
+<div class="teddy medium t2">🧸</div>
+<div class="teddy small t3">🧸</div>
+<div class="teddy medium t4">🧸</div>
+<div class="teddy big t5">🧸</div>
+<div class="teddy small t6">🧸</div>
+<div class="teddy medium t7">🧸</div>
+<div class="teddy small t8">🧸</div>
+<div class="teddy medium t9">🧸</div>
+<div class="teddy big t10">🧸</div>
+<div class="teddy small t11">🧸</div>
+<div class="teddy medium t12">🧸</div>
+
+<div class="card">
+    <h1>For Thali 💙</h1>
+    <div class="subtitle">Open Spotify → Search → Camera → Scan 🎧</div>
+
+    <!-- Spotify barcode -->
+    <div class="barcode-img">
+        <img src="song.jpeg" alt="Spotify Code">
+    </div>
+
+    <!-- Song -->
+    <audio controls>
+        <source src="song.mp3" type="audio/mpeg">
+        Your browser does not support audio.
+    </audio>
+</div>
+
+</body>
+</html>

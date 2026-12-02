@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Open Your Wishes ✨</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    font-family: "Segoe UI", sans-serif;
+    background: linear-gradient(135deg, #1d2671, #c33764);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    overflow: hidden;
+}
+
+/* ✨ Floating sparkles */
+.sparkle {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: rgba(255,255,255,0.8);
+    border-radius: 50%;
+    animation: floatSparkle 10s linear infinite;
+    opacity: 0.7;
+}
+
+@keyframes floatSparkle {
+    0% { transform: translateY(0); opacity: 0; }
+    20% { opacity: 0.8; }
+    100% { transform: translateY(-120vh); opacity: 0; }
+}
+
+/* 💫 Glow orbs */
+.orb {
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    background: radial-gradient(circle, rgba(255,255,255,0.25), transparent);
+    border-radius: 50%;
+    filter: blur(25px);
+    animation: drift 20s alternate infinite;
+}
+
+@keyframes drift {
+    from { transform: translate(0,0); }
+    to { transform: translate(60px,-40px); }
+}
+
+.container {
+    text-align: center;
+    z-index: 10;
+}
+
+h1 {
+    margin-bottom: 40px;
+    letter-spacing: 2px;
+}
+
+.options {
+    display: flex;
+    gap: 40px;
+}
+
+/* Card */
+.card {
+    width: 170px;
+    height: 170px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 22px;
+    cursor: pointer;
+    transition: 0.4s;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: scale(1.08);
+    background: rgba(255, 255, 255, 0.25);
+}
+
+/* Hidden reveal box */
+.reveal {
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.95);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transform: scale(0);
+    transition: 0.4s ease;
+    border-radius: 22px;
+}
+
+.reveal img {
+    width: 70px;
+    animation: pop 0.5s ease;
+}
+
+.card.active .reveal {
+    transform: scale(1);
+}
+
+@keyframes pop {
+    from { transform: scale(0.5); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.card span {
+    font-size: 16px;
+    letter-spacing: 1px;
+    z-index: 1;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 💫 Background orbs -->
+<div class="orb" style="top:10%; left:15%;"></div>
+<div class="orb" style="bottom:15%; right:20%;"></div>
+
+<!-- ✨ Sparkles -->
+<div class="sparkle" style="left:10%; animation-duration:9s;"></div>
+<div class="sparkle" style="left:25%; animation-duration:12s;"></div>
+<div class="sparkle" style="left:40%; animation-duration:10s;"></div>
+<div class="sparkle" style="left:55%; animation-duration:14s;"></div>
+<div class="sparkle" style="left:70%; animation-duration:11s;"></div>
+<div class="sparkle" style="left:85%; animation-duration:13s;"></div>
+
+<div class="container">
+    <h1>✨ happy bday chela amma & FBFD ✨</h1>
+
+    <div class="options">
+
+        <div class="card" onclick="openBox(this, 'email.html')">
+            <span></span>
+            <div class="reveal">
+                <img src="assets/email.png">
+            </div>
+        </div>
+
+        <div class="card" onclick="openBox(this, 'photos.html')">
+            <span></span>
+            <div class="reveal">
+                <img src="assets/photos.png">
+            </div>
+        </div>
+
+        <div class="card" onclick="openBox(this, 'song.html')">
+            <span></span>
+            <div class="reveal">
+                <img src="assets/song.png">
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+function openBox(card, page){
+    if(card.classList.contains("active")) return;
+    card.classList.add("active");
+    setTimeout(() => {
+        window.location.href = page;
+    }, 900);
+}
+</script>
+
+</body>
+</html>
