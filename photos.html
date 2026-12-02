@@ -1,35 +1,37 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Memories with Thali 💙</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Poppins&display=swap" rel="stylesheet">
 
 <style>
-body{
-    margin:0;
-    height:100vh;
-    background:linear-gradient(135deg,#1e3c72,#2a5298);
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    font-family:'Poppins',sans-serif;
-    overflow:hidden;
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg,#1e3c72,#2a5298);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Poppins',sans-serif;
+    overflow: hidden;
 }
 
-/* 🧸🥤 Floating effects */
-.effect{
-    position:absolute;
-    animation:float 9s linear infinite;
-    opacity:0.45;
-    filter:drop-shadow(0 0 6px rgba(180,220,255,0.8));
-    pointer-events:none;
+/* Floating effects */
+.effect {
+    position: absolute;
+    animation: float 9s linear infinite;
+    opacity: 0.45;
+    filter: drop-shadow(0 0 6px rgba(180,220,255,0.8));
+    pointer-events: none;
 }
 
-.small{font-size:18px;animation-duration:7s;}
-.medium{font-size:26px;animation-duration:10s;}
-.big{font-size:36px;animation-duration:14s;opacity:0.3;}
+.small {font-size:18px;animation-duration:7s;}
+.medium {font-size:26px;animation-duration:10s;}
+.big {font-size:36px;animation-duration:14s;opacity:0.3;}
 
 .e1{left:4%;bottom:-40px;}
 .e2{left:10%;bottom:-90px;}
@@ -45,84 +47,108 @@ body{
 .e12{left:90%;bottom:-110px;}
 .e13{left:95%;bottom:-70px;}
 
-@keyframes float{
-    0%{transform:translateY(0);opacity:0;}
-    15%{opacity:0.6;}
-    100%{transform:translateY(-120vh);opacity:0;}
+@keyframes float {
+    0% {transform:translateY(0);opacity:0;}
+    15% {opacity:0.6;}
+    100% {transform:translateY(-120vh);opacity:0;}
 }
 
-/* 🤍 WHITE BOX (SMALLER & CENTERED) */
-.container{
-    background:rgba(255,255,255,0.96);
-    width:420px;          /* 🔽 reduced */
-    height:500px;         /* 🔽 reduced */
-    border-radius:20px;
-    box-shadow:0 20px 45px rgba(0,0,0,.25);
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    padding:22px;
-    z-index:10;
+/* Main container */
+.container {
+    background: rgba(255,255,255,0.96);
+    width: 420px;
+    height: 500px;
+    border-radius: 20px;
+    box-shadow: 0 20px 45px rgba(0,0,0,.25);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 22px;
+    z-index: 10;
+    box-sizing: content-box;
 }
 
-h1{
-    font-family:'Playfair Display',serif;
-    color:#2a5298;
-    margin-bottom:12px;
-    font-size:24px;
+h1 {
+    font-family: 'Playfair Display',serif;
+    color: #2a5298;
+    margin-bottom: 12px;
+    font-size: 24px;
 }
 
-.slider{
-    width:100%;
-    height:320px;        /* adjusted */
-    border-radius:15px;
-    overflow:hidden;
-    position:relative;
-    background:#fff;
+.slider {
+    width: 100%;
+    height: 320px;
+    border-radius: 15px;
+    overflow: hidden;
+    position: relative;
+    background: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
-.slider img{
-    width:100%;
-    height:100%;
-    object-fit:contain;
-    border-radius:15px;
-    animation:fade 1s ease;
+/* Both images and videos */
+.slider img,
+.slider video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 15px;
+    animation: fade 0.6s ease;
 }
 
-@keyframes fade{
-    from{opacity:0;}
-    to{opacity:1;}
+@keyframes fade {
+    from {opacity:0;}
+    to {opacity:1;}
 }
 
-.caption{
-    margin-top:12px;
-    font-size:14.5px;
-    color:#444;
-    text-align:center;
+.caption {
+    margin-top: 12px;
+    font-size: 14.5px;
+    color: #444;
+    text-align: center;
 }
 
-.controls{
-    margin-top:12px;
+.controls {
+    margin-top: 12px;
 }
 
-button{
-    background:#2a5298;
-    color:white;
-    border:none;
-    padding:7px 16px;
-    border-radius:20px;
-    cursor:pointer;
-    margin:0 8px;
+button {
+    background: #2a5298;
+    color: white;
+    border: none;
+    padding: 7px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    margin: 0 8px;
 }
-button:hover{
-    background:#1e3c72;
+
+button:hover {
+    background: #1e3c72;
+}
+
+/* Mobile responsive */
+@media(max-width:520px) {
+    .container {
+        width: calc(100vw - 76px);
+        height: 460px;
+        padding: 18px;
+    }
+
+    .slider {
+        height: 300px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<!-- 🧸 Teddy -->
+<!-- Teddy floating effects -->
 <div class="effect small e1">🧸</div>
 <div class="effect medium e2">🧸</div>
 <div class="effect small e3">🧸</div>
@@ -131,7 +157,7 @@ button:hover{
 <div class="effect small e6">🧸</div>
 <div class="effect medium e7">🧸</div>
 
-<!-- 🥤 Thums Up -->
+<!-- Thums Up floating effects -->
 <div class="effect medium e8">🥤</div>
 <div class="effect big e9">🥤</div>
 <div class="effect medium e10">🥤</div>
@@ -140,10 +166,11 @@ button:hover{
 <div class="effect small e13">🥤</div>
 
 <div class="container">
+
     <h1>Our Memories 💙</h1>
 
-    <div class="slider">
-        <img id="photo" src="3.jpeg">
+    <div class="slider" id="slider">
+        <img id="photo" src="3.jpeg" alt="Memory">
     </div>
 
     <div class="caption" id="caption">My fav pic 💫</div>
@@ -152,14 +179,20 @@ button:hover{
         <button onclick="prev()">⬅</button>
         <button onclick="next()">➡</button>
     </div>
+
 </div>
 
 <script>
+
 const photos = [
+
     {img:"22.jpeg", text:"spl spl moment for life-760"},
     {img:"3.jpeg", text:"My fav pic 💫"},
-     {img:"23.jpeg", text:"photo of cry & happy"},
-    {video :"spl.mp4", text:"crying with happy "},
+    {img:"23.jpeg", text:"photo of cry & happy"},
+
+    // VIDEO
+    {video:"spl.mp4", text:"crying with happy"},
+
     {img:"1.jpeg", text:"Always smiling 💙"},
     {img:"5.jpeg", text:"my fav place with my cheli"},
     {img:"6.jpeg", text:"first time crying and happiness of my Thali at time 🧸"},
@@ -167,42 +200,89 @@ const photos = [
     {img:"4.jpeg", text:"Rakhi appudu ☺️"},
     {img:"8.png", text:"catoon type"},
     {img:"9.png", text:"Rakhi vibes cartoon way 🎀"},
-    {img:"10.jpeg", text:"your childhood  "},
-    {img:"2.jpeg", text:"brothers &sister 🎀"},
-     {img:"11.jpeg", text:"three monkeys😅"},
-     {img:"12.jpeg", text:" my fav pic 😅"},
+    {img:"10.jpeg", text:"your childhood"},
+    {img:"2.jpeg", text:"brothers & sister 🎀"},
+    {img:"11.jpeg", text:"three monkeys😅"},
+    {img:"12.jpeg", text:"my fav pic 😅"},
     {img:"13.jpeg", text:"ma cheli tho 1st photo ☺️"},
     {img:"14.jpeg", text:"your trio 🎀"},
     {img:"15.jpeg", text:"my cheli's spl photo 😅"},
-    {img:"16.jpeg", text:" ☺️☺️☺️☺️"},
-    {img:"17.jpeg", text:" 💫💫💫"},
-    {img:"18.jpeg", text:"splll💫💫💫 "},
-     {img:"19.jpeg", text:"1st trip☺️☺️"},
+    {img:"16.jpeg", text:"☺️☺️☺️☺️"},
+    {img:"17.jpeg", text:"💫💫💫"},
+    {img:"18.jpeg", text:"splll💫💫💫"},
+    {img:"19.jpeg", text:"1st trip☺️☺️"},
     {img:"20.jpeg", text:"20th bday of my chelii ☺️☺️"},
-    {img:"21.jpeg", text:"group photo in 1st yr "}
-
-
+    {img:"21.jpeg", text:"group photo in 1st yr"}
 
 ];
 
 let index = 0;
-const photo = document.getElementById("photo");
+
+const slider = document.getElementById("slider");
 const caption = document.getElementById("caption");
 
-function show(){
-    photo.src = photos[index].img;
-    caption.innerText = photos[index].text;
+function show() {
+
+    const current = photos[index];
+
+    // Stop and remove previous media
+    const oldVideo = slider.querySelector("video");
+
+    if (oldVideo) {
+        oldVideo.pause();
+        oldVideo.removeAttribute("src");
+        oldVideo.load();
+    }
+
+    slider.innerHTML = "";
+
+    if (current.video) {
+
+        // Display video
+        const video = document.createElement("video");
+
+        video.controls = true;
+        video.playsInline = true;
+        video.preload = "metadata";
+
+        const source = document.createElement("source");
+        source.src = current.video;
+        source.type = "video/mp4";
+
+        video.appendChild(source);
+
+        video.innerHTML += "Your browser does not support video.";
+
+        slider.appendChild(video);
+
+    } else {
+
+        // Display image
+        const img = document.createElement("img");
+
+        img.src = current.img;
+        img.alt = current.text;
+
+        slider.appendChild(img);
+    }
+
+    // Update caption
+    caption.innerText = current.text;
 }
 
-function next(){
+function next() {
     index = (index + 1) % photos.length;
     show();
 }
 
-function prev(){
+function prev() {
     index = (index - 1 + photos.length) % photos.length;
     show();
 }
+
+// Display first memory
+show();
+
 </script>
 
 </body>
